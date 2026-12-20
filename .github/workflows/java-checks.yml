@@ -1,0 +1,21 @@
+name: Java checks
+on:
+  push:
+  pull_request:
+jobs:
+  self-test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        project: [college-placement-management-system, smart-expense-tracker-dashboard]
+    defaults:
+      run:
+        working-directory: ${{ matrix.project }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - run: mvn -B compile exec:java -Dexec.args=--self-test
+      - run: node --check src/main/resources/web/app.js
